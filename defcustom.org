@@ -1,0 +1,118 @@
+This page includes a summary for each =defcustom=.
+
+*** =avy-keys=
+:PROPERTIES:
+:CUSTOM_ID: =avy-keys=
+:END:
+
+The list of the default decision chars.
+
+Customizations to it take effect for all commands, but you can also override it per-command using [[#avy-keys-alist][=avy-keys-alist=]].
+
+Example:
+#+begin_src elisp
+(setq avy-keys (number-sequence ?a ?z))
+#+end_src
+
+*** =avy-keys-alist=
+:PROPERTIES:
+:CUSTOM_ID: =avy-keys-alist=
+:END:
+
+The alist of decision chars for each command.
+
+This allows for a more precise customization than [[#avy-keys][=avy-keys=]].  Any command that don't have an entry in =avy-keys-alist= will use =avy-keys=.
+
+Example:
+#+begin_src elisp
+(setq avy-keys-alist
+      `((avy-goto-char . ,(number-sequence ?a ?f))
+        (avy-goto-word-1 . (?f ?g ?h ?j))))
+#+end_src
+
+*** =avy-style=
+:PROPERTIES:
+:CUSTOM_ID: =avy-style=
+:END:
+
+The default overlay display style.
+
+This setting will be used for all commands, unless overriden in [[#avy-styles-alist][=avy-styles-alist=]].
+
+Four styles are currently available:
+1. =pre=: - full path /before/ target, leaving all original text.
+2. =at=: - single character path /on/ target, obscuring the target.
+3. =at-full=: full path /on/ target, obscuring the target and the text behind it.
+4. =post=: full path /after/ target, leaving all original text.
+
+At first it seems that =pre= and =post= are advantageous over =at= and =at-full=, since you can still see the original text with them.  However, they make the text shift a bit. If you don't like that, use either =at= or =at-full=.
+
+*** =avy-styles-alist=
+:PROPERTIES:
+:CUSTOM_ID: =avy-styles-alist=
+:END:
+
+The alist of overlay display styles for each command.
+
+This allows for a more precise customization than [[#avy-style][=avy-style=]]. Any command that don't have an entry in =avy-styles-alist= will use =avy-style=.
+
+Here's the setting that I'm using:
+#+begin_src elisp
+(setq avy-styles-alist '((avy-goto-char-2 . post)))
+#+end_src
+
+Since the two chars in =avy-goto-char-2= are in a sequence, it makes sense for the decision chars to also follow that sequence, hence =post= is used.
+
+*** =avy-background=
+
+When non-nil, a gray background will be added during the selection.
+
+This is off by default. While it can allow you to focus better on the decision chars, it can be distracting.
+
+Example:
+#+begin_src elisp
+(setq avy-background t)
+#+end_src
+
+You can also customize =avy-background-face=.
+
+*** =avy-all-windows=
+
+When non-nil, loop though all windows for candidates.
+
+It's on by default, just to show to the new users that they have an option to use all windows. I set it to nil to only use the current window. This results in less candidates and less interruption.
+
+#+begin_src elisp
+(setq avy-all-windows nil)
+#+end_src
+
+Note that for each command you can negate the current setting of =avy-all-windows= by using a prefix argument. So whan I have =avy-all-windows= nil, but I happen to want to use all windows in one case, I just use ~C-u~ (=universal-argument=) before the command.
+
+*** =avy-case-fold-search=
+
+When non-nil, the searches should ignore case. This is on by default, since it's usually cheaper to have a bit more candidates rather than having to press the Shift key. See also [[http://www.gnu.org/software/emacs/manual/html_node/emacs/Search-Case.html][=case-fold-search=]].
+
+Example
+#+begin_src elisp
+(setq avy-case-fold-search nil)
+#+end_src
+
+*** =avy-highlight-first=
+
+When non-nil highlight the first decision char with =avy-lead-face-0=.  Do this even when the char is terminating.
+
+Normally =avy-lead-face-0= is only used for the first non-terminating decision chars.
+
+Example:
+#+begin_src elisp
+(setq avy-highlight-first t)
+#+end_src
+
+*** =avy-timeout-seconds=
+
+This determines how many seconds =avy-goto-char-timer= should wait before switching between =avy-goto-char-2= and =avy-goto-char=.
+
+Example:
+#+begin_src elisp
+(stq avy-timeout-seconds 0.8)
+#+end_src
