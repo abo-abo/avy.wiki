@@ -78,9 +78,13 @@ You can also customize =avy-background-face=.
 
 *** =avy-all-windows=
 
-When non-nil, loop though all windows for candidates.
+There are three choices for this variable, which determine which windows will be searched for jump candidates:
 
-It's on by default, just to show to the new users that they have an option to use all windows. I set it to nil to only use the current window. This results in less candidates and less interruption.
+- =nil=: use only the selected window
+- =t=: use all windows on the selected frame
+- =all-frames=: use all windows on all frames
+
+It's =t=, just to show to the new users that they have an option to use all windows. I set it to =nil= to only use the current window. This results in less candidates and less interruption.
 
 #+begin_src elisp
 (setq avy-all-windows nil)
