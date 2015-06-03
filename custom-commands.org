@@ -1,0 +1,19 @@
+#+TITLE: Writing your own avy commands
+
+This page describes how to write your own avy-enabled commands that jump to custom things.
+
+*** Jumping to conditionals in Elisp
+#+begin_src elisp
+(defun avy-goto-conditional ()
+  (interactive)
+  (avy--generic-jump "\\s(\\(if\\|cond\\|when\\|unless\\)\\b" nil 'pre))
+(global-set-key (kbd "M-g c") 'avy-goto-conditional)
+#+end_src
+
+*** Jumping to an open paren
+#+begin_src elisp
+(defun avy-goto-paren ()
+  (interactive)
+  (avy--generic-jump "(" nil 'pre))
+(global-set-key (kbd "M-g p") 'avy-goto-paren)
+#+end_src

@@ -3,3 +3,4 @@
 * [[Introduction]]
 * [[Library]]
 * [[defcustom]]
+* [[custom-commands]]
