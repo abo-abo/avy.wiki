@@ -1,1 +1,0 @@
-![avi-goto-char](http://aicml-med.cs.ualberta.ca/avy-goto-char.png)
