@@ -4,7 +4,7 @@ Welcome to the avy-jump wiki!
 
 One way to setup key-bindings:
 
-    (setq avy-case-fold-search nil) ;; case sensitive makes selection easier
+    (setq avy-case-fold-search nil)       ;; case sensitive makes selection easier
     (bind-key "C-;"    'avy-goto-word-1)  ;; first character of the word
     (bind-key "C-'"    'avy-goto-char-2)
     (bind-key "M-g c"  'avy-goto-char)
