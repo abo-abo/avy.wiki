@@ -1,4 +1,4 @@
-Welcome to the avy-jump wiki!
+Welcome to the avy wiki!
 
 [[Introduction]]
 
