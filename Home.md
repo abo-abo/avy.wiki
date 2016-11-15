@@ -2,7 +2,7 @@ Welcome to the avy-jump wiki!
 
 [[Introduction]]
 
-[[One way to setup key-bindings]]
+One way to setup key-bindings:
 
 (setq avy-case-fold-search nil) ;; case sensitive makes selection easier
 
