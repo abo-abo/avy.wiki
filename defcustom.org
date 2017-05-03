@@ -118,5 +118,5 @@ This determines how many seconds =avy-goto-char-timer= should wait before switch
 
 Example:
 #+begin_src elisp
-(stq avy-timeout-seconds 0.8)
+(setq avy-timeout-seconds 0.8)
 #+end_src
