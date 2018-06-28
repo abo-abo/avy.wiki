@@ -19,10 +19,9 @@ Examples:
 
 ;; Any lower-case letter or number.  Numbers are specified in the keyboard
 ;; number-row order, so that the candidate following '9' will be '0'.
-(setq avy-keys
-      (nconc (number-sequence ?a ?z)
-             (number-sequence ?1 ?9)
-             '(?0)))
+(setq avy-keys (nconc (number-sequence ?a ?z)
+                      (number-sequence ?1 ?9)
+                      '(?0)))
 #+end_src
 
 *** =avy-keys-alist=
