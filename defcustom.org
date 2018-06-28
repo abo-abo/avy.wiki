@@ -11,7 +11,7 @@ Customizations to it take effect for all commands, but you can also override it 
 
 Examples:
 #+begin_src elisp
-;; The default keys.
+;; Home row only (the default).
 (setq avy-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l))
 
 ;; Any lower-case letter a-z.
