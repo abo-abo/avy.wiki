@@ -9,9 +9,20 @@ The list of the default decision chars.
 
 Customizations to it take effect for all commands, but you can also override it per-command using [[#avy-keys-alist][=avy-keys-alist=]].
 
-Example:
+Examples:
 #+begin_src elisp
+;; The default keys.
+(setq avy-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l))
+
+;; Any lower-case letter a-z.
 (setq avy-keys (number-sequence ?a ?z))
+
+;; Any lower-case letter or number.  Numbers are specified in the keyboard
+;; number-row order, so that the candidate following '9' will be '0'.
+(setq avy-keys
+      (nconc (number-sequence ?a ?z)
+             (number-sequence ?1 ?9)
+             '(?0)))
 #+end_src
 
 *** =avy-keys-alist=
