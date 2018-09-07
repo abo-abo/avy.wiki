@@ -104,3 +104,18 @@ buffer-global."
    nil
    'pre))
 #+end_src
+
+*** Jumping to a word start on the current line only
+#+begin_src elisp
+(defun avy-goto-word-crt-line ()
+  "Jump to a word start on the current line only."
+  (interactive)
+  (avy-with avy-goto-word-0
+    (avy-goto-word-0 nil (line-beginning-position) (line-end-position))))
+
+;; optional evil integration example
+(declare-function 'avy-goto-word-crt-line "avy")
+(evil-define-avy-motion avy-goto-word-crt-line inclusive)
+
+(define-key evil-motion-state-map (kbd "w") #'evil-avy-goto-word-crt-line)
+#+end_src
