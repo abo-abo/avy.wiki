@@ -119,3 +119,18 @@ buffer-global."
 
 (define-key evil-motion-state-map (kbd "w") #'evil-avy-goto-word-crt-line)
 #+end_src
+
+*** Jump to a cell in an org-mode table
+#+begin_src elisp
+(defun avy-org-table-1-char ()
+  "Avy navigation of cells in org-mode tables.  'SPC' can be used to jump to blank cells. "
+  (interactive)
+  ;; set some variables to limit candidates to the current table
+  (let ((table-begin (save-excursion (goto-char (org-table-begin)) (previous-line) (point)))
+        (table-end (save-excursion (goto-char (org-table-end)) (next-line) (point))))
+  ;; jump to the desired cell and re-align
+  (goto-char
+   (avy--generic-jump (concat "|\\{1\\}[^-\n|]+" (char-to-string (read-char "char: " t))) t 'post table-begin table-end))
+  (org-cycle)))
+#+end_src
+
