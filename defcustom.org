@@ -104,7 +104,7 @@ Note that for each command you can negate the current setting of =avy-all-window
 
 *** =avy-case-fold-search=
 
-When non-nil, the searches should ignore case. This is on by default, since it's usually cheaper to have a bit more candidates rather than having to press the Shift key. See also [[http://www.gnu.org/software/emacs/manual/html_node/emacs/Search-Case.html][=case-fold-search=]].
+When non-nil, the searches should ignore case. This is on by default, since it's usually cheaper to have a bit more candidates rather than having to press the Shift key. When nil, only if given Upcase letter, the searches should icluding case. See also [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Searching-and-Case.html][=case-fold-search=]].
 
 Example
 #+begin_src elisp
