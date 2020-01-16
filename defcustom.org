@@ -130,3 +130,16 @@ Example:
 #+begin_src elisp
 (setq avy-timeout-seconds 0.8)
 #+end_src
+
+*** =avy-orders-alist=
+If you would like to have the places that are closest to the point have shorter key
+sequences, you can customize it like this:
+
+#+begin_src elisp
+(setq avy-orders-alist
+      '((avy-goto-char . avy-order-closest)
+        (avy-goto-word-0 . avy-order-closest)))
+#+end_src
+
+Note that the tradeoff is that the key sequences now depend on your point position, not
+just on the window contents.
