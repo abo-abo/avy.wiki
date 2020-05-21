@@ -12,10 +12,12 @@ This page describes how to write your own avy-enabled commands that jump to cust
 
 *** Jumping to an open paren
 #+begin_src elisp
-(defun avy-goto-paren ()
-  (interactive)
-  (avy--generic-jump "(" nil 'pre))
-(global-set-key (kbd "M-g p") 'avy-goto-paren)
+  (defun avy-goto-parens ()
+    (interactive)
+    (let ((avy-command this-command))   ; for look up in avy-orders-alist
+      (avy-jump "(+")))
+  (add-to-list 'avy-orders-alist '(avy-goto-parens . avy-order-closest))
+  (global-define-key (kbd "s-p") 'avy-goto-parens)
 #+end_src
 
 *** Jumping to org headings
