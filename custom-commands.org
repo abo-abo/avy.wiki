@@ -107,7 +107,7 @@ buffer-global."
    'pre))
 #+end_src
 
-*** Jumpint to an agenda item
+*** Jumping to an agenda item
 
 #+begin_src emacs-lisp
 (defun avy--org-agenda-cands ()
