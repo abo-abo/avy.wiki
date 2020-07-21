@@ -107,6 +107,27 @@ buffer-global."
    'pre))
 #+end_src
 
+*** Jumpint to an agenda item
+
+#+begin_src emacs-lisp
+(defun avy--org-agenda-cands ()
+  (let (candidates point)
+    (save-excursion
+      (save-restriction
+        (narrow-to-region (window-start) (window-end (selected-window) t))
+        (setq point (goto-char (point-min)))
+        (while (setq point (text-property-not-all point (window-end) 'org-marker nil))
+          (push (cons point (selected-window)) candidates)
+          (setq point (text-property-any point (window-end) 'org-marker nil)))))
+    (nreverse candidates)))
+
+(defun avy-org-agenda ()
+  "Goto a visible item in an `org-mode-agenda' buffer."
+  (interactive)
+  (avy-action-goto (avy-with avy-org-agenda
+                     (avy-process (avy--org-agenda-cands)))))
+#+end_src
+
 *** Jumping to a word start on the current line only
 #+begin_src elisp
 (defun avy-goto-word-crt-line ()
