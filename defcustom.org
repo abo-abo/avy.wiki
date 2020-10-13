@@ -47,13 +47,15 @@ Example:
 
 The default overlay display style.
 
-This setting will be used for all commands, unless overriden in [[#avy-styles-alist][=avy-styles-alist=]].
+This setting will be used for all commands, unless overridden in [[#avy-styles-alist][=avy-styles-alist=]].
 
-Four styles are currently available:
+Six styles are currently available:
 1. =pre=: - full path /before/ target, leaving all original text.
 2. =at=: - single character path /on/ target, obscuring the target.
 3. =at-full=: full path /on/ target, obscuring the target and the text behind it.
 4. =post=: full path /after/ target, leaving all original text.
+5. =de-bruijn=: like =at-full= but the path is in a [[https://en.wikipedia.org/wiki/De_Bruijn_sequence][De Bruijn sequence]].
+6. =words=: like =at-full=, but the path consists of words as defined by [[#avy-words][=avy-words=]].
 
 At first it seems that =pre= and =post= are advantageous over =at= and =at-full=, since you can still see the original text with them.  However, they make the text shift a bit. If you don't like that, use either =at= or =at-full=.
 
@@ -143,3 +145,21 @@ sequences, you can customize it like this:
 
 Note that the tradeoff is that the key sequences now depend on your point position, not
 just on the window contents.
+
+*** =avy-words=
+:PROPERTIES:
+:CUSTOM_ID: =avy-words=
+:END:
+
+The list of words that serves as the path instead of a generated sequence.
+If there are more choices than there are words in the list, the remainder will continue on
+as the =at-full= style.
+
+#+begin_src elisp
+  ;; This is a small portion of the default `avy-words' list.
+  ;;   and is by no means exhaustive.
+  (setq avy-words
+	'("am" "by" "if" "is" "it" "my" "ox" "up"
+	  "ace" "act" "add" "age" "ago" "aim" "air"
+	  "ale" "all" "and" "ant" "any" "ape" "apt"))
+#+end_src
